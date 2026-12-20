@@ -1,6 +1,6 @@
 # Signal Sender
 
-This is the Mac side only. Your friend handles all ESP32 firmware and hardware actions.
+This is the your mac/window side only. Your friend handles all ESP32 firmware and hardware actions.
 
 1. Extract the ZIP and open the SignalSender folder in VS Code. Open Terminal → New Terminal.
 2. Run `bash start.sh`. You need Python 3.9+ and internet for the first dependency installation.
