@@ -14,6 +14,17 @@ Your Mac sends HTTP POST to /signal on the board's port 80. The body is one plai
 
 A timeout can happen after the ESP32 received a command. Check before sending again. There are no automatic retries. Use a trusted network. The header is not a password. This dashboard is available only on your Mac.
 
+## For your friend: ESP32 receiver
+
+`esp32/signal_receiver/signal_receiver.ino` prints each value you send to the Arduino IDE Serial Monitor.
+
+1. Open the sketch in the Arduino IDE, with ESP32 board support installed.
+2. Set `WIFI_NAME` and `WIFI_PASSWORD` to the same 2.4 GHz Wi-Fi your computer uses.
+3. Upload it, then open Tools → Serial Monitor at 115200 baud.
+4. The board prints `My IP address: ...`. That is the IP you enter in `start.sh`.
+
+Each button press then shows `Received: 0` or `Received: 1`.
+
 ## Manual start
 
 If you prefer individual commands, run these from the extracted folder.
