@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Sender</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#10171a;color:#f5fbfb;font:16px system-ui}
+main{width:min(92%,460px);background:#1b2529;border:1px solid #35454a;border-radius:26px;padding:clamp(20px,5vw,36px)}
+small{font:13px monospace;letter-spacing:2px;color:#c1fa83}
+h1{font-size:32px;letter-spacing:-1px;margin:12px 0 24px}
+div{display:flex;gap:14px}
+button{flex:1;background:#37474d;border:0;border-radius:18px;color:white;font:600 56px system-ui;padding:28px 0;cursor:pointer}
+button+button{background:#bafa83;color:#142410}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55}
+p{color:#c6d6d7;line-height:1.5;margin:22px 0 0;min-height:3em}
+</style>
+</head>
+<body>
+<main><small>ESP32 / LOCAL CONTROL</small><h1>Send a signal</h1>
+<div><button aria-label="Send 0">0</button><button aria-label="Send 1">1</button></div>
+<p role="status">Each click sends one signal.</p></main>
+<script>
+const buttons = document.querySelectorAll('button')
+const message = document.querySelector('p')
+for (const button of buttons) {
+  button.onclick = async () => {
+    const value = Number(button.textContent)
+    buttons.forEach(b => b.disabled = true)
+    message.textContent = 'Sending ' + value + '…'
+    try {
+      const result = await fetch('/signal', {
+        method:'POST', headers:{'Content-Type':'application/json','X-Signal':'1'},
+        body: JSON.stringify({value})
+      })
+      message.textContent = await result.text()
+    } catch {
+      message.textContent = 'Lost contact with Flask. Check the board before retrying.'
+    } finally {
+      buttons.forEach(b => b.disabled = false)
+    }
+  }
+}
+</script>
+</body></html>
